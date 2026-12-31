@@ -26,7 +26,10 @@ laptop with a Snapdragon X2 Elite (Adreno). The arm64 package of this release wa
 on that laptop with our kernel: macOS 26.6.2 booted and drew through the GPU without errors, but nobody looked at the
 picture. Of the amd64 package, the host part was started once on an RTX 4080 Laptop,
 with Apple's own driver in macOS: it booted and drew without errors, again with nobody looking at the picture. Our macOS
-driver from that package, which step 3 installs, has not been run yet.
+driver from that package was installed by step 3 below and started once on a Radeon RX 6600 host, in a macOS 26.2 (25C56)
+guest that we had prepared before: after a reboot the drivers were loaded, and the desktop came up and was drawn through
+the GPU, with no error lines in the host or guest logs. That host was started by our test launcher with its own LLVM
+build, not by `qdevctl`. This was a single test, not a guarantee.
 
 ## amd64
 
