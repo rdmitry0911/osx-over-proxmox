@@ -166,8 +166,8 @@ script on the copy, and give the copy to the VM:
 
 It writes three `DeviceTree` entries into `EFI/OC/config.plist` and turns off our older test kexts if they are there;
 everything else in the file stays. The two files as they were before are kept in a folder `ESP-COPY.raw.f5-before-TIME` beside the
-image. Run the script only on a copy and with a few megabytes of free disk space: if the disk is full, that folder can be
-incomplete without a warning.
+image. Run the script only on a copy. If the old files cannot be saved completely, it stops and
+changes nothing.
 
 On arm64 this package gives macOS Metal only. It has no OpenGL part, and OpenGL programs have not been tried.
 
