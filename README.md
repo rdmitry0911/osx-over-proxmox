@@ -85,20 +85,25 @@ and add its channel to the VM's `args`, on a free slot:
     -device virtio-serial-pci,id=qsm-direct-serial,bus=pcie.0,addr=0x6
     -device virtserialport,chardev=qsm-direct-agent,name=org.qsm.direct.agent
 
-The packages alone change nothing in a VM. Add the devices you want, for example the battery and Wi-Fi of VM 100:
+The packages alone change nothing in a VM. Add the devices you want, for example the battery, Wi-Fi and Bluetooth of VM 100:
 
     v-aux-host-setup enable battery
     qdevctl add 100 bat0 --plugin v-aux --args backend=battery --no-display
     v-airport-card-setup wlan0 --persist
     qdevctl add 100 wifi0 --plugin v-airport --args backend=nl80211,ifname=wlan0 --no-display
+    qdevctl add 100 bt0 --plugin v-airport --args backend=hci,hci=0 --no-display
 
-The Wi-Fi card then belongs to the VM: the host cannot use it at the same time.
+The Wi-Fi card and the Bluetooth controller then belong to the VM: the host cannot use them at the same time.
+
+HostUSB: run `v-aux-host-setup enable usb --vm 100` on the host, give the VM a virtio-serial controller
+(`-device virtio-serial-pci,id=vaux-serial` in its `args`, if it has none), start the VM again, then unpack
+`HostUSB.tar.gz` in macOS and run `sudo ./install.sh install`.
 
 Copy two things from the host into macOS:
 
 - `/usr/share/v-aux/guest/v-aux-guest.tar.gz`: unpack it, everything is inside.
-- `/usr/share/v-airport/guest/install.sh`: put it in one folder with the unpacked `vAirport.kext` and
-  `VAPBluetooth.kext` for your Mac version.
+- `/usr/share/v-airport/guest/install.sh`: put it in one folder with the unpacked `vAirport.kext`, `VAPBluetooth.kext` and
+  `vapbtctl` for your Mac version. `vapbtctl` is in the VAPBluetooth archive; Bluetooth may stay off without it.
 
 In each folder, look at the plan first, then install:
 
@@ -107,6 +112,8 @@ In each folder, look at the plan first, then install:
 
 The installers put the kexts into the bootloader's configuration and keep a backup; `sudo ./install.sh restore` undoes
 it. Make your own copy of the EFI partition first. Restart macOS afterwards.
+
+macOS 26.7.3 needs OpenCore 1.0.8 for the v-aux kexts; OpenCore 1.0.0 does not load the trackpad driver.
 
 ## Known problems
 
@@ -117,7 +124,11 @@ it. Make your own copy of the EFI partition first. Restart macOS afterwards.
   used on one.
 - The arm64 build of VAPBluetooth.kext in this release has not been run.
 - The fingerprint sensor is for `sudo` and the lock screen. The lock screen was tested only with an emulated sensor.
-  It is not Touch ID and does not work with Apple Pay.
+  It is not Touch ID and does not work with Apple Pay. For the lock screen the login password is typed once after each
+  start or login and then kept in memory, never on disk, until logout. `sudo ./install.sh install --no-lock-screen` leaves
+  the lock screen out.
+- The arm64 package of v-aux 0.1.2 has only passed its tests under emulation; this version has not been run on a real
+  arm64 machine.
 - arm64 guests have no brightness slider, and the SD card reader does not work there.
 - Take a backup of the VM before you try this.
 

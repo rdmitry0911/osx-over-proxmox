@@ -166,7 +166,8 @@ script on the copy, and give the copy to the VM:
 
 It writes three `DeviceTree` entries into `EFI/OC/config.plist` and turns off our older test kexts if they are there;
 everything else in the file stays. The two files as they were before are kept in a folder `ESP-COPY.raw.f5-before-TIME` beside the
-image.
+image. Run the script only on a copy and with a few megabytes of free disk space: if the disk is full, that folder can be
+incomplete without a warning.
 
 On arm64 this package gives macOS Metal only. It has no OpenGL part, and OpenGL programs have not been tried.
 
@@ -175,7 +176,7 @@ step 5 for amd64, then:
 
     qm set VMID --vga none
     qdevctl add VMID gpu0r --plugin uniq-vgpu --addr 0x2 --msg-timeout 60000 --no-display \
-        --args "device-id=0xeeee,vendor-id=0x1b36,guest-page-shift=14,irq=intx,xres=1920,yres=1080" \
+        --args "device-id=0xeeee,vendor-id=0x1b36,guest-page-shift=14,irq=intx,xres=1920,yres=1080,spirv_cache_dir=/var/lib/qdev-host/uniq-vgpu-cache" \
         --extra="--qemu-qmp=/run/uniq-vgpu/VMID-qmp.sock" \
         --extra="--display-bus=unix:path=/run/qsm-pve-direct/VMID/qemu-display1.bus"
 
