@@ -12,6 +12,7 @@
 | `vAirport-*.kext.tgz` | GPL-2.0 (derived from OpenIntelWireless itlwm), with parts under BSD, ISC and Apache-2.0: `LICENSES-vAirport.txt` | the same commit |
 | `VAPBluetooth-*.tgz` | LICENSE-BINARY.txt | not published |
 | `v-aux_*.deb`, `HostUSB.tar.gz` | LICENSE-BINARY.txt, except VoodooInput below | not published |
+| `uniq-vgpu-gpumon.tar.gz`, `uniq-vgpu-gpumon-host.tar.gz` | GPL-2.0-or-later | https://github.com/rdmitry0911/qdev-host, tag v0.6.10: `guest/gpumon`, `pve/uniq-vgpu-gpumon`, `pve/uniq-vgpu-gpumon.service`, `pve/gpumon.conf` |
 | `VoodooInput.kext`, inside the v-aux guest kit | GPL-2.0, https://github.com/acidanthera/VoodooInput | complete source beside it in the kit: `VoodooInput-src.tar.gz` |
 
 The full texts are GPL-2.0.txt, GPL-3.0.txt and AGPL-3.0.txt. The packages' own `copyright` and `THIRD-PARTY` files have the details.
