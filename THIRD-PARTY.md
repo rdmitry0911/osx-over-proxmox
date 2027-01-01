@@ -13,6 +13,7 @@
 | `VAPBluetooth-*.tgz` | LICENSE-BINARY.txt | not published |
 | `v-aux_*.deb`, `HostUSB.tar.gz` | LICENSE-BINARY.txt, except VoodooInput below | not published |
 | `uniq-vgpu-gpumon.tar.gz`, `uniq-vgpu-gpumon-host.tar.gz` | GPL-2.0-or-later | https://github.com/rdmitry0911/qdev-host, tag v0.6.10: `guest/gpumon`, `pve/uniq-vgpu-gpumon`, `pve/uniq-vgpu-gpumon.service`, `pve/gpumon.conf` |
+| `osxpve-cam_*.deb` | LICENSE-BINARY.txt, except the patches to Linux kernel drivers in `/usr/share/osxpve-cam/a16-modules` and `/usr/share/osxpve-cam/kernel`: GPL-2.0-only, by the authors named in each | ours: readable scripts in the package; the patches are source, no kernel module is included |
 | `VoodooInput.kext`, inside the v-aux guest kit | GPL-2.0, https://github.com/acidanthera/VoodooInput | complete source beside it in the kit: `VoodooInput-src.tar.gz` |
 
 The full texts are GPL-2.0.txt, GPL-3.0.txt and AGPL-3.0.txt. The packages' own `copyright` and `THIRD-PARTY` files have the details.

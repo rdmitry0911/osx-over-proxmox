@@ -24,6 +24,7 @@ QEMU is the stock one from Proxmox VE, without patches.
 | **v-airport** 0.1.3 | host | the host's Wi-Fi card and Bluetooth as native macOS Wi-Fi (Wi-Fi 6 and 7) and Bluetooth |
 | **vAirport.kext**, **VAPBluetooth.kext** | macOS | their drivers |
 | **v-aux** 0.1.4 | host, with the macOS kit inside | battery, trackpad, keyboard, sound, panel brightness, SD card reader, fingerprint sensor |
+| **osxpve-cam** 1.0.2 | host | a laptop camera that is not a USB device, shown to macOS as a USB camera. See [CAMERA.md](CAMERA.md) |
 | **HostUSB** | macOS | menu bar app that moves the host's USB devices into the VM; experimental |
 | **GPU status** (uniq-vgpu-gpumon) 0.4 | macOS and host | menu bar app that shows how busy the host's GPU is; preview |
 
@@ -116,7 +117,11 @@ HostUSB: run `v-aux-host-setup enable usb --vm 100` on the host, give the VM a v
 
 **Camera.** A laptop camera that is a USB 2 device works in macOS when you move it into the VM with HostUSB; this needs
 v-aux 0.1.3 or later. The VM must have an EHCI controller, which Proxmox's q35 VMs have. While macOS has the camera, the host cannot
-use it. Cameras that are not USB devices, as in Snapdragon X laptops, do not work with these packages yet.
+use it.
+
+A camera that is not a USB device, as in Snapdragon X laptops, needs the package osxpve-cam: [CAMERA.md](CAMERA.md). It
+works on the ASUS Zenbook A16. **arm64 hosts need the patched vhci-hcd module first**, or the host can crash; the page says
+how to build it. Other laptops have not been tried.
 
 GPU status has a part on the host and an app in macOS. On the host, unpack `uniq-vgpu-gpumon-host.tar.gz` and run in that
 folder, with your VM's number instead of 100:
@@ -168,7 +173,9 @@ macOS 26.7.3 needs OpenCore 1.0.8 for the v-aux kexts; OpenCore 1.0.0 does not l
   v-aux 0.1.1 on the host and an earlier build of the macOS driver; the driver in 0.1.4 was tested with the reader without
   a card and with a card image. Not tested: pulling a mounted card, formatting, other cards.
 - The camera was tested with one model only (04f2:b7c0, 1920x1080, about 30 frames a second), on an amd64 host with macOS
-  26.7.5. USB 3 cameras, other models and arm64 VMs have not been tested.
+  26.7.5. USB 3 cameras, other models and arm64 VMs have not been tested with HostUSB.
+- osxpve-cam was tested on one laptop only, the ASUS Zenbook A16, as version 1.0.1 with the patched vhci-hcd. Version 1.0.2
+  has the same programs; its own build script for that module has not been run there.
 - GPU status has run on one amd64 host only (RTX 3080, macOS 26.7.3), before this release. It has not been run on arm64, on
   an AMD card, or together with the packages of this release.
 - Take a backup of the VM before you try this.
