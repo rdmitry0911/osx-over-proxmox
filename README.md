@@ -23,7 +23,7 @@ QEMU is the stock one from Proxmox VE, without patches.
 | **pve-ui-overlays** 0.1.1 | host | lets packages add to the Proxmox web interface; qdev-host-pve needs it |
 | **v-airport** 0.1.3 | host | the host's Wi-Fi card and Bluetooth as native macOS Wi-Fi (Wi-Fi 6 and 7) and Bluetooth |
 | **vAirport.kext**, **VAPBluetooth.kext** | macOS | their drivers |
-| **v-aux** 0.1.3 | host, with the macOS kit inside | battery, trackpad, keyboard, sound, panel brightness, SD card reader, fingerprint sensor |
+| **v-aux** 0.1.4 | host, with the macOS kit inside | battery, trackpad, keyboard, sound, panel brightness, SD card reader, fingerprint sensor |
 | **HostUSB** | macOS | menu bar app that moves the host's USB devices into the VM; experimental |
 | **GPU status** (uniq-vgpu-gpumon) 0.4 | macOS and host | menu bar app that shows how busy the host's GPU is; preview |
 
@@ -61,7 +61,7 @@ Download the files from Releases and check them: `sha256sum -c SHA256SUMS --igno
 On the host (`amd64` or `arm64`):
 
     apt install ./pve-ui-overlays_0.1.1_all.deb ./qdev-host_0.6.10_amd64.deb ./qdev-host-pve_0.6.10_all.deb
-    apt install ./v-aux_0.1.3_amd64.deb ./v-airport_0.1.3_amd64.deb
+    apt install ./v-aux_0.1.4_amd64.deb ./v-airport_0.1.3_amd64.deb
 
 Graphics has its own page: [GRAPHICS.md](GRAPHICS.md).
 
@@ -101,7 +101,7 @@ HostUSB: run `v-aux-host-setup enable usb --vm 100` on the host, give the VM a v
 `HostUSB.tar.gz` in macOS and run `sudo ./install.sh install`.
 
 **Camera.** A laptop camera that is a USB 2 device works in macOS when you move it into the VM with HostUSB; this needs
-v-aux 0.1.3. The VM must have an EHCI controller, which Proxmox's q35 VMs have. While macOS has the camera, the host cannot
+v-aux 0.1.3 or later. The VM must have an EHCI controller, which Proxmox's q35 VMs have. While macOS has the camera, the host cannot
 use it. Cameras that are not USB devices, as in Snapdragon X laptops, do not work with these packages yet.
 
 GPU status has a part on the host and an app in macOS. On the host, unpack `uniq-vgpu-gpumon-host.tar.gz` and run in that
@@ -146,9 +146,13 @@ macOS 26.7.3 needs OpenCore 1.0.8 for the v-aux kexts; OpenCore 1.0.0 does not l
   It is not Touch ID and does not work with Apple Pay. For the lock screen the login password is typed once after each
   start or login and then kept in memory, never on disk, until logout. `sudo ./install.sh install --no-lock-screen` leaves
   the lock screen out.
-- The arm64 package of v-aux has only passed its tests under emulation; this version has not been run on a real
-  arm64 machine.
-- arm64 guests have no brightness slider, and the SD card reader does not work there.
+- The arm64 package of v-aux 0.1.4 as a whole has only passed its tests under emulation; on a real arm64 machine only
+  parts of it were run (see the SD card reader below).
+- arm64 guests have no brightness slider.
+- The SD card reader works on arm64 too (ASUS Zenbook A16, USB reader 0bda:0329): a real card is recognised when it is
+  inserted, mounts by itself and can be read. Writing was checked with one 200 MB file. The real card was tested with
+  v-aux 0.1.1 on the host and an earlier build of the macOS driver; the driver in 0.1.4 was tested with the reader without
+  a card and with a card image. Not tested: pulling a mounted card, formatting, other cards.
 - The camera was tested with one model only (04f2:b7c0, 1920x1080, about 30 frames a second), on an amd64 host with macOS
   26.7.5. USB 3 cameras, other models and arm64 VMs have not been tested.
 - GPU status has run on one amd64 host only (RTX 3080, macOS 26.7.3), before this release. It has not been run on arm64, on
