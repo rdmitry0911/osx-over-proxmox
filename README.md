@@ -175,7 +175,7 @@ macOS 26.7.3 needs OpenCore 1.0.8 for the v-aux kexts; OpenCore 1.0.0 does not l
 - The camera was tested with one model only (04f2:b7c0, 1920x1080, about 30 frames a second), on an amd64 host with macOS
   26.7.5. USB 3 cameras, other models and arm64 VMs have not been tested with HostUSB.
 - osxpve-cam was tested on one laptop only, the ASUS Zenbook A16, as version 1.0.1 with the patched vhci-hcd. Version 1.0.2
-  has the same programs; its own build script for that module has not been run there.
+  has the same programs; its own build script was run there and builds that module, but the module it built was not loaded.
 - GPU status has run on one amd64 host only (RTX 3080, macOS 26.7.3), before this release. It has not been run on arm64, on
   an AMD card, or together with the packages of this release.
 - Take a backup of the VM before you try this.
