@@ -27,6 +27,20 @@ QEMU is the stock one from Proxmox VE, without patches.
 | **HostUSB** | macOS | menu bar app that moves the host's USB devices into the VM; experimental |
 | **GPU status** (uniq-vgpu-gpumon) 0.4 | macOS and host | menu bar app that shows how busy the host's GPU is; preview |
 
+## Source code
+
+A large part of the source code is already open:
+
+- [qdev-host](https://github.com/rdmitry0911/qdev-host): the device host, its Proxmox part and GPU status;
+- [vAirport](https://github.com/rdmitry0911/vAirport): Wi-Fi, both the host part and the macOS driver;
+- [qsm-rd](https://github.com/rdmitry0911/qsm-rd): QSM Direct and its clipboard agent;
+- [pve-ui-overlays](https://github.com/rdmitry0911/pve-ui-overlays);
+- [ambrosia](https://github.com/rdmitry0911/ambrosia/tree/osxpve-1): our build of the arm64 bootloader;
+- [kernel-arm64](kernel-arm64): our changes to Apple's open-source kernel.
+
+The rest will be opened once we have chosen a licence for it. Until then it comes as binaries, free to use on your own
+machines. [THIRD-PARTY.md](THIRD-PARTY.md) says which is which, file by file.
+
 ## You need
 
 - Proxmox VE 9, amd64 or arm64.
