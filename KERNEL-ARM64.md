@@ -75,8 +75,10 @@ partition starts at 1 MiB, as usual:
   A third start with the arm64 graphics package also reached macOS, and it drew through the GPU without errors.
 - Our own guests have run on earlier builds of this kernel. Those were linked with Apple's closed objects, this one is not.
 - Used on one computer: a laptop with a Snapdragon X2 Elite, guest macOS 26.6.2.
-- An update of macOS in the guest does not update this kernel. Its kexts stay those of 26.4.1 and 26.6.2. We have not tried
-  newer systems with it: turn automatic updates off.
+- **Do not update an arm64 guest to macOS 27.** Apple already offers 27.3.1 inside 26.6.2 guests. This kernel is made for
+  macOS 26 and has not been tried with 27, and with our current Wi-Fi driver (`vAirport.kext`) a guest on 27 does not start.
+  Turn automatic updates off: System Settings > General > Software Update.
+- An update of macOS in the guest does not update this kernel. Its kexts stay those of 26.4.1 and 26.6.2.
 - The kernel runs without two protections of Apple's: branch target checks in the kernel, and different pointer
   authentication keys for each process. KVM offers no counterpart of the calls Apple's kernel uses for the keys.
 
